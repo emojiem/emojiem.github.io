@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://emojiem.github.io/bilder/werkstatt.webp">
 <link rel="icon" type="image/png" href="bilder/icon.png">
 <link rel="preload" href="bilder/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=6">
 </head>
 <body>
 <a class="skip" href="#erfindung">Zum Inhalt</a>
@@ -27,11 +27,16 @@
       <h1>Ich habe einen Reifen mit zwölf Luftkammern entwickelt.</h1>
       <p class="lead">Wird eine Kammer beschädigt, sollen die anderen das Fahrzeug tragen. Tippen Sie auf eine Kammer, um sie zu durchstechen. Wischen Sie, um den Reifen zu drehen.</p>
       <p class="status"><output id="count">12 von 12</output> <span>Kammern halten Luft</span></p>
-      <div class="actions"><a class="btn" href="erfindung.html" target="_blank" rel="noopener">Stresstest ansehen</a><button class="btn line" id="reset" type="button" disabled>Neu aufpumpen</button></div>
+      <div class="actions"><a class="btn" href="#contact">Kontakt aufnehmen</a><button class="btn line" id="reset" type="button" disabled>Neu aufpumpen</button></div>
     </div>
     <figure>
       <canvas id="tyre" aria-hidden="true"></canvas>
       <div id="keys" role="group" aria-label="Die zwölf Kammern des Reifens"></div>
+      <a id="more" href="erfindung.html">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#12141a"/><g fill="#fff"><path id="s" d="M33 7.2A23 23 0 0 1 52.800 27H42A12 12 0 0 0 33 18z"/><use href="#s" transform="rotate(90 30 30)"/><use href="#s" transform="rotate(180 30 30)"/><use href="#s" transform="rotate(270 30 30)"/></g></svg>
+        <span><b>Wollen Sie mehr testen?</b> Zum Stresstest mit Nägeln und Schlagloch</span>
+        <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="#12141a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <figcaption>Vereinfachtes Schema nach meiner Zeichnung, keine Simulation. <button id="pause" type="button" aria-pressed="false">Bewegung anhalten</button></figcaption>
     </figure>
   </div>
@@ -104,6 +109,6 @@
   <a class="mail" href="mailto:ahmedsenhadji7@gmail.com">ahmedsenhadji7@gmail.com</a>
   <div class="foot"><span>© 2024–2026 Ahmed Senhadji</span><a href="https://www.linkedin.com/in/ahmed-senhadji-8a1b97315/">LinkedIn</a><a href="https://github.com/Emojiem">GitHub</a><a href="#top">Nach oben</a></div>
 </footer>
-<script src="skript.js?v=3"></script>
+<script src="skript.js?v=5"></script>
 </body>
 </html>

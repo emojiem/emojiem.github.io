@@ -141,6 +141,8 @@
       for (let n = 0; n < 26; n++) puffs.push({ x, y, vx: (Math.random() - .5) * 340, vy: -80 - Math.random() * 330, r: 3 + Math.random() * 7, t: 0, life: .5 + Math.random() * .8 });
       bump[c.l].v += 210; spin *= .2;
     }
+    // Der Knopf zum Stresstest hüpft bei jedem Loch mit
+    if (c.off && !still) $('more').animate([{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], { duration: 650, delay: 250 });
     update();
   };
   cells.forEach((c, i) => {
@@ -281,7 +283,8 @@
 
   /* ---------- Alles anhalten ---------- */
   const pause = $('pause');
-  const label = () => { pause.textContent = still ? 'Bewegung starten' : 'Bewegung anhalten'; pause.removeAttribute('aria-pressed'); };
+  const label = () => {
+    document.documentElement.classList.toggle('still', still); pause.textContent = still ? 'Bewegung starten' : 'Bewegung anhalten'; pause.removeAttribute('aria-pressed'); };
   pause.onclick = () => { still = !still; label(); };
   label(); update();
 }
