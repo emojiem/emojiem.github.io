@@ -25,13 +25,14 @@
   <div class="split">
     <div>
       <h1>Ich habe einen Reifen mit zwölf Luftkammern entwickelt.</h1>
-      <p class="lead">Wird eine Kammer beschädigt, sollen die anderen das Fahrzeug tragen. Tippen Sie auf eine Kammer, um sie zu durchstechen.</p>
+      <p class="lead">Wird eine Kammer beschädigt, sollen die anderen das Fahrzeug tragen. Tippen Sie auf eine Kammer, um sie zu durchstechen. Wischen Sie, um den Reifen zu drehen.</p>
       <p class="status"><output id="count">12 von 12</output> <span>Kammern halten Luft</span></p>
       <div class="actions"><a class="btn" href="#contact">Kontakt aufnehmen</a><button class="btn line" id="reset" type="button" disabled>Neu aufpumpen</button></div>
     </div>
     <figure>
-      <svg id="tyre" viewBox="0 0 640 640" role="group" aria-label="Der Reifen, in drei Lagen zerlegt, mit je vier Kammern"></svg>
-      <figcaption>Vereinfachtes Schema nach meiner Zeichnung, keine Simulation.</figcaption>
+      <canvas id="tyre" aria-hidden="true"></canvas>
+      <div id="keys" role="group" aria-label="Die zwölf Kammern des Reifens"></div>
+      <figcaption>Vereinfachtes Schema nach meiner Zeichnung, keine Simulation. <button id="pause" type="button" aria-pressed="false">Bewegung anhalten</button></figcaption>
     </figure>
   </div>
 </header>
@@ -63,14 +64,16 @@
   <article class="radar">
     <img src="bilder/radar-sensor.webp" alt="Ultraschallsensor auf einem kleinen blauen Servomotor, mit bunten Kabeln verbunden" loading="lazy">
     <div>
-      <img src="bilder/radar-bild.webp" alt="Radaranzeige auf dem Bildschirm mit grünem Suchstrahl und roten Treffern" loading="lazy">
+      <canvas id="radar" role="img" aria-label="Animiertes Radar: Ein grüner Strahl schwenkt hin und her und markiert Hindernisse rot"></canvas>
+      <p class="read"><span id="angle">Winkel 90°</span><span id="dist">Kein Hindernis</span></p>
       <h3>Ultraschall-Radar</h3>
-      <p>Ein Servomotor schwenkt einen Ultraschallsensor. Der misst Abstände, und der Bildschirm zeigt die Treffer als Radarbild.</p>
+      <p>Ein Servomotor schwenkt einen Ultraschallsensor. Der misst Abstände, und der Bildschirm zeigt die Treffer als Radarbild. Hier können Sie es nachspielen: Bewegen Sie Finger oder Maus über das Radar, und Sie werden selbst zum Hindernis.</p>
     </div>
   </article>
   <div class="two">
     <article>
       <svg id="engine" viewBox="0 0 400 300" role="img" aria-label="Schema eines Einzylindermotors mit Kolben, Pleuel und Kurbelwelle"></svg>
+      <button class="btn" id="start" type="button">Motor starten</button>
       <h3>Zweitaktmotor aus Gebrauchtteilen</h3>
       <p>Ich habe einen Einzylinder-Zweitakter gebaut. Er lief kurze Zeit und blieb dann stehen. Dabei habe ich viel über Motormechanik gelernt. Sobald mein Beruf mehr Zeit lässt, baue ich ihn weiter.</p>
     </article>
