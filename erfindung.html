@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Zwölfkammerreifen im Stresstest</title>
+<meta name="description" content="Animierter Stresstest: ein Reifen mit zwölf Luftkammern neben einem normalen Reifen. Erfindung von Ahmed Senhadji, Gebrauchsmuster Nr. 20 2024 002 233.">
+<meta property="og:title" content="Der Zwölfkammerreifen im Stresstest">
+<meta property="og:description" content="Nagel, Nagelbrett, Schlagloch: So soll der Reifen mit zwölf Luftkammern funktionieren.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emojiem.github.io/erfindung.html">
+<link rel="icon" type="image/png" href="bilder/icon.png">
+<link rel="preload" href="bilder/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="erfindung.css?v=1">
+</head>
+<body>
+<a class="skip" href="#ablauf">Zum Inhalt</a>
+<header class="band hero stage">
+  <nav aria-label="Hauptnavigation">
+    <a class="name" href="index.html">Ahmed Senhadji</a>
+    <div><a href="#test">Stresstest</a><a href="#ablauf">Funktion</a><a href="#zeichnung">Zeichnung</a><a href="#kontakt">Kontakt</a></div>
+  </nav>
+  <h1 id="test">Ein Loch soll nicht den ganzen Reifen kosten</h1>
+  <div class="tracks">
+    <figure><figcaption><b>Normaler Reifen</b><span id="nA">1 von 1 Luftraum</span></figcaption><canvas id="a" role="img" aria-label="Rollender Reifen mit einem einzigen Luftraum"></canvas></figure>
+    <figure><figcaption><b>Zwölfkammerreifen</b><span id="nB">12 von 12 Kammern</span></figcaption><canvas id="b" role="img" aria-label="Rollender Reifen mit zwölf Kammern, vier Abschnitte mit je drei Lagen"></canvas></figure>
+  </div>
+  <p id="say" aria-live="polite">Wählen Sie einen Test.</p>
+  <div class="tests" role="group" aria-label="Test wählen">
+    <button class="btn" id="nagel" type="button">Nagel</button>
+    <button class="btn" id="brett" type="button">Nagelbrett</button>
+    <button class="btn" id="loch" type="button">Schlagloch</button>
+    <button class="btn" id="dauer" type="button">Bis zum Ende</button>
+    <button class="btn line" id="neu" type="button">Neue Reifen</button>
+  </div>
+  <div class="panel">
+    <div class="dials">
+      <label for="last">Last <output id="lastO">100 %</output></label><input id="last" type="range" min="50" max="200" step="10" value="100">
+      <label for="tempo">Tempo <output id="tempoO">mittel</output></label><input id="tempo" type="range" min="1" max="3" step="1" value="2">
+    </div>
+    <div class="graph"><p><span>Höhe der Achse über der Straße</span><span><i class="ka"></i>normal <i class="kb"></i>zwölf Kammern</span></p><canvas id="graph" role="img" aria-label="Verlauf der Achshöhe beider Reifen"></canvas></div>
+  </div>
+  <p class="note">Vereinfachtes Modell, das die Idee zeigt. Es sind keine Messwerte aus echten Tests. Echte Reifen verlieren bei einem Nagel oft langsamer Luft als hier. <button id="pause" type="button">Bewegung anhalten</button></p>
+</header>
+
+<main>
+<section class="band" id="ablauf">
+  <h2>So funktioniert er</h2>
+  <div class="story">
+    <div class="pin"><canvas id="model" role="img" aria-label="Aufgeschnittenes Reifenmodell, das sich passend zum Text verändert"></canvas></div>
+    <ol>
+      <li class="on"><h3>Ein Luftraum, ein Risiko</h3><p>Im normalen Reifen hängt die ganze Luft zusammen. Reißt er auf, ist sie überall weg.</p></li>
+      <li><h3>Wände teilen den Ring</h3><p>Ich setze vier Trennwände ein. Aus einem Ring werden vier getrennte Abschnitte.</p></li>
+      <li><h3>Drei Lagen nebeneinander</h3><p>Zusätzlich ist der Reifen in der Breite dreigeteilt. Vier Abschnitte mal drei Lagen ergeben zwölf Kammern.</p></li>
+      <li><h3>Ein Loch trifft eine Kammer</h3><p>Die beschädigte Kammer verliert ihre Luft. Die elf anderen sollen das Fahrzeug weiter tragen, bis Sie sicher anhalten können.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dark" id="zeichnung">
+  <div class="split">
+    <a class="sheet" href="bilder/zeichnung.pdf"><img src="bilder/zeichnung.webp" alt="Technische Zeichnung mit den nummerierten Teilen 1 bis 4" loading="lazy"></a>
+    <div>
+      <h2>Die Teile in der Zeichnung</h2>
+      <dl class="parts">
+        <div><dt>1</dt><dd>Hohlraum im Innenring</dd></div>
+        <div><dt>2</dt><dd>Luftkammern in drei Lagen</dd></div>
+        <div><dt>3</dt><dd>Öffnungen im Innenring</dd></div>
+        <div><dt>4</dt><dd>Massive Trennwand zwischen den Abschnitten</dd></div>
+      </dl>
+      <p>Eingetragen beim Deutschen Patent- und Markenamt als Gebrauchsmuster Nr. 20 2024 002 233 am 24. Januar 2025.</p>
+      <p class="docs"><a href="bilder/zeichnung.pdf">Zeichnung öffnen (PDF)</a><a href="bilder/urkunde.pdf">Urkunde öffnen (PDF)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="kontakt">
+  <h2>Haben Sie einen echten Prüfstand?</h2>
+  <p class="lead">Ich suche Partner, die den Reifen mit mir testen, weiterentwickeln oder lizenzieren.</p>
+  <a class="mail" href="mailto:ahmedsenhadji7@gmail.com?subject=Zw%C3%B6lfkammerreifen">ahmedsenhadji7@gmail.com</a>
+  <div class="foot"><span>© 2024–2026 Ahmed Senhadji</span><a href="index.html">Zur Startseite</a><a href="#test">Nach oben</a></div>
+</footer>
+<script src="erfindung.js?v=1"></script>
+</body>
+</html>

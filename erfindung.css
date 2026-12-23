@@ -1,0 +1,44 @@
+.stage h1{font-size:clamp(28px,3.6vw,46px);max-width:none}
+.stage nav{margin-bottom:12px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5vw,20px);margin-top:20px}
+.tracks canvas{display:block;width:100%;aspect-ratio:400/300;max-height:46vh;border-radius:4px}
+.tracks figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;text-align:left;font-size:17px;padding-bottom:6px;font-variant-numeric:tabular-nums}
+#say{font-size:19px;font-weight:600;margin:16px 0;min-height:1.55em;max-width:none}
+.tests{display:flex;flex-wrap:wrap;gap:8px}
+.tests .btn{padding:0 18px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);margin-top:24px;align-items:end}
+.dials label{display:flex;justify-content:space-between}
+.dials input{width:100%;height:44px;margin:0;accent-color:#fff;cursor:pointer}
+.graph p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;max-width:none;margin:0 0 6px;font-size:15px}
+.graph i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin:0 4px 0 10px;background:#ff8a55}.graph i.kb{background:#fff}
+#graph{display:block;width:100%;height:120px;background:#12141a;border-radius:4px}
+.note{font-size:14px;margin:18px 0 0;max-width:none}
+#ablauf{background:var(--bg)}
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
+#model{width:min(100%,78vh);aspect-ratio:1}
+ol{list-style:none;margin:0;padding:12vh 0 20vh}
+li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .3s}
+li.on{opacity:1}
+li h3{font-size:clamp(24px,2.6vw,34px);margin:0 0 10px}
+li p{font-size:19px}
+.sheet img{width:100%;max-height:80vh;object-fit:contain;background:#fff}
+.dark a{color:#9dbbff}
+.parts div{grid-template-columns:2.2em minmax(0,1fr)!important;gap:12px!important;border-color:#3a3e4a!important}
+.parts dt{font-weight:700;font-size:20px;line-height:1.3}
+.docs{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px}
+#zeichnung .split p{margin-bottom:0}
+@media(max-width:760px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .tracks{margin-left:-10px;margin-right:-10px}
+  .tracks canvas{aspect-ratio:1/1.05}
+  .tracks figcaption{font-size:15px;display:block}.tracks figcaption *{display:block}
+  #say{min-height:6.2em}
+  .story{display:block}
+  .pin{height:44vh;height:44svh;background:var(--bg);z-index:1}
+  #model{width:min(100%,43vh)}
+  ol{padding:4vh 0 0}
+  li{min-height:46vh;justify-content:flex-start;padding-top:20px}
+  li:last-child{min-height:34vh}
+}
+@media print{li{opacity:1}}

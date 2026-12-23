@@ -94,3 +94,4 @@ footer{padding-bottom:24px!important}
 @keyframes rise{from{transform:translateY(48px)}}
 @keyframes zoom{from{transform:scale(1.18)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.more{font-weight:700;font-size:19px}
