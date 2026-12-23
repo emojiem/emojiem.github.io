@@ -272,7 +272,90 @@
     for (const p of air) { p.x += p.vx * dt; p.y += p.vy * dt; g.fillStyle = `rgba(150,180,245,${.8 * (1 - p.t / 1.1)})`; g.beginPath(); g.arc(ax + p.x, ay + p.y, 5 + 10 * p.t, 0, TAU); g.fill(); }
   });
 
+  /* ---------- Einwegventil: Schnitt durch Hauptkammer und drei Lagen ---------- */
+  const vc = canvas($('valve')), texts = [
+    'Die Luft strömt in die Hauptkammer. Die Ventile öffnen und füllen von dort alle Kammern.',
+    'Alle Kammern sind voll, die Ventile sind zu. Jede Kammer hält ihre Luft für sich.',
+    'Die mittlere Kammer ist beschädigt und leer. Die Ventile der anderen Kammern bleiben zu, ihre Luft kann nicht zurückströmen.'];
+  const box = [[62, 36, 142, 384], [176, 36, 590, 140], [176, 158, 590, 262], [176, 280, 590, 384]];
+  const want = [12, 24, 24, 24], keep = 5;
+  const cy = r => (box[r][1] + box[r][3]) / 2, inside = r => [box[r][0] + 14 + Math.random() * (box[r][2] - box[r][0] - 28), box[r][1] + 14 + Math.random() * (box[r][3] - box[r][1] - 28)];
+  const vButtons = [...document.querySelectorAll('[data-s]')];
+  let mode = 0, dots = [], flaps = [0, 0, 0, 0], vTime = 0, manual = false, pump = 0;
+  const amount = r => dots.filter(o => o.r === r && !o.out).length;
+  const dot = (r, x, y) => { const a = Math.random() * TAU; return { r, x, y, vx: Math.cos(a) * 55, vy: Math.sin(a) * 55, way: [], out: false }; };
+  const fill = counts => { dots = counts.flatMap((n, r) => Array.from({ length: n }, () => dot(r, ...inside(r)))); };
+  const show = s => {
+    mode = s; vTime = 0; pump = 0;
+    vButtons.forEach((b, i) => b.setAttribute('aria-pressed', i === s));
+    $('vText').textContent = texts[s];
+    if (still) fill(s === 2 ? [keep, 24, 0, 24] : want);
+    else if (s === 0) dots = []; else fill(want);
+  };
+  vButtons.forEach((b, i) => { b.onclick = () => { manual = true; show(i); }; });
+  loop($('valve'), dt => {
+    if (still) { if (!dots.length) show(1); }
+    else {
+      vTime += dt; pump -= dt;
+      if (!manual && vTime > [6.5, 3, 6.5][mode]) show((mode + 1) % 3);
+      const send = r => {
+        const o = dots.find(p => p.r === 0 && !p.way.length);
+        if (o) { o.r = r; o.way = [[136, cy(r)], [200, cy(r)], inside(r)]; flaps[r] = 1; }
+      };
+      if (pump < 0) {
+        pump = .055;
+        if (mode === 0) {
+          if (dots.length < 84) { const o = dot(0, 102, 410); o.way = [[102, 370], inside(0)]; dots.push(o); }
+          const r = [1, 2, 3].filter(i => amount(i) < want[i]).sort((a, b) => amount(a) - amount(b))[0];
+          if (r && amount(0) > 7) send(r);
+        }
+        if (mode === 2 && vTime > .5) {
+          const o = dots.find(p => p.r === 2 && !p.way.length && !p.out);
+          if (o) { o.out = true; o.way = [[575, cy(2)], [665, cy(2) + (Math.random() - .5) * 90]]; }
+          // Auch die Hauptkammer gibt Luft ab, bis ihr Druck unter der Öffnungsschwelle liegt
+          else if (amount(0) > keep) send(2);
+        }
+      }
+      for (const o of dots) {
+        if (o.way.length) {
+          const [x, y] = o.way[0], dx = x - o.x, dy = y - o.y, d = Math.hypot(dx, dy), s = 430 * dt;
+          if (d <= s) { o.x = x; o.y = y; o.way.shift(); if (!o.way.length && o.out) o.gone = true; }
+          else { o.x += dx / d * s; o.y += dy / d * s; }
+        } else {
+          const b = box[o.r]; o.x += o.vx * dt; o.y += o.vy * dt;
+          if (o.x < b[0] + 9 || o.x > b[2] - 9) { o.vx *= -1; o.x = Math.min(b[2] - 9, Math.max(b[0] + 9, o.x)); }
+          if (o.y < b[1] + 9 || o.y > b[3] - 9) { o.vy *= -1; o.y = Math.min(b[3] - 9, Math.max(b[1] + 9, o.y)); }
+        }
+      }
+      dots = dots.filter(o => !o.gone);
+      flaps = flaps.map(f => Math.max(0, f - dt * 3.5));
+    }
+    const g = vc.g, k = vc.w / 660;
+    g.setTransform(vc.d * k, 0, 0, vc.d * k, 0, 0); g.clearRect(0, 0, 660, 440);
+    g.fillStyle = '#12141a'; g.beginPath(); g.moveTo(40, 14); g.lineTo(580, 14); g.quadraticCurveTo(616, 14, 616, 50); g.lineTo(616, 370); g.quadraticCurveTo(616, 406, 580, 406); g.lineTo(40, 406); g.fill();
+    box.forEach((b, r) => { g.fillStyle = mix([58, 64, 80], [205, 220, 255], Math.min(1, amount(r) / want[r])); g.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); });
+    g.fillStyle = '#cddcff'; g.fillRect(94, 384, 16, 30);
+    if (mode === 2) {
+      g.fillStyle = '#3a4050'; g.fillRect(588, cy(2) - 11, 30, 22);
+      g.fillStyle = '#ff6b2c'; g.beginPath(); g.moveTo(616, cy(2) - 24); g.lineTo(588, cy(2) - 11); g.lineTo(616, cy(2) - 11); g.moveTo(616, cy(2) + 24); g.lineTo(588, cy(2) + 11); g.lineTo(616, cy(2) + 11); g.fill();
+    }
+    for (let r = 1; r < 4; r++) {
+      // Öffnung und Klappe, die nur zur Kammer hin aufgeht
+      g.fillStyle = '#cddcff'; g.fillRect(141, cy(r) - 17, 36, 34);
+      g.save(); g.translate(177, cy(r) - 22); g.rotate(-Math.min(1, flaps[r] * 1.6) * 1.05);
+      g.fillStyle = '#ff6b2c'; g.fillRect(-4, 0, 9, 45); g.restore();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(177, cy(r) - 22, 6, 0, TAU); g.fill();
+    }
+    g.fillStyle = '#0b4be0';
+    for (const o of dots) { g.beginPath(); g.arc(o.x, o.y, 6.5, 0, TAU); g.fill(); }
+    g.font = '600 25px Archivo,Arial,sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    const tag = (t, x, y) => { const w = g.measureText(t).width + 24; g.fillStyle = '#fff'; g.beginPath(); g.rect(x - w / 2, y - 19, w, 38); g.fill(); g.fillStyle = '#12141a'; g.fillText(t, x, y + 1); };
+    [1, 2, 3].forEach(r => tag(mode === 2 && r === 2 && amount(2) < 4 ? 'leer' : amount(r) >= want[r] - 1 ? 'voll' : mode === 0 ? 'füllt sich' : 'verliert Luft', 400, cy(r)));
+    g.save(); g.translate(102, 210); g.rotate(-Math.PI / 2); tag('Hauptkammer', 0, 0); g.restore();
+  });
+  show(still ? 1 : 0);
+
   const label = () => { $('pause').textContent = still ? 'Bewegung starten' : 'Bewegung anhalten'; };
-  $('pause').onclick = () => { still = !still; if (still) { things = []; endless = false; } label(); };
+  $('pause').onclick = () => { still = !still; if (still) { things = []; endless = false; } show(mode); label(); };
   label(); tell();
 }

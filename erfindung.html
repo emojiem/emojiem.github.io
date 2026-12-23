@@ -12,14 +12,14 @@
 <link rel="icon" type="image/png" href="bilder/icon.png">
 <link rel="preload" href="bilder/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css?v=6">
-<link rel="stylesheet" href="erfindung.css?v=1">
+<link rel="stylesheet" href="erfindung.css?v=2">
 </head>
 <body>
 <a class="skip" href="#ablauf">Zum Inhalt</a>
 <header class="band hero stage">
   <nav aria-label="Hauptnavigation">
     <a class="name" href="index.html">Ahmed Senhadji</a>
-    <div><a href="#test">Stresstest</a><a href="#ablauf">Funktion</a><a href="#zeichnung">Zeichnung</a><a href="#kontakt">Kontakt</a></div>
+    <div><a href="#test">Stresstest</a><a href="#ablauf">Funktion</a><a href="#ventil">Ventil</a><a href="#zeichnung">Zeichnung</a><a href="#kontakt">Kontakt</a></div>
   </nav>
   <h1 id="test">Ein Loch soll nicht den ganzen Reifen kosten</h1>
   <div class="tracks">
@@ -53,8 +53,21 @@
       <li class="on"><h3>Ein Luftraum, ein Risiko</h3><p>Im normalen Reifen hängt die ganze Luft zusammen. Reißt er auf, ist sie überall weg.</p></li>
       <li><h3>Wände teilen den Ring</h3><p>Ich setze vier Trennwände ein. Aus einem Ring werden vier getrennte Abschnitte.</p></li>
       <li><h3>Drei Lagen nebeneinander</h3><p>Zusätzlich ist der Reifen in der Breite dreigeteilt. Vier Abschnitte mal drei Lagen ergeben zwölf Kammern.</p></li>
-      <li><h3>Ein Loch trifft eine Kammer</h3><p>Die beschädigte Kammer verliert ihre Luft. Die elf anderen sollen das Fahrzeug weiter tragen, bis Sie sicher anhalten können.</p></li>
+      <li><h3>Ein Loch trifft eine Kammer</h3><p>Die beschädigte Kammer verliert ihre Luft. Einwegventile halten sie in den elf anderen fest. Die sollen das Fahrzeug weiter tragen, bis Sie sicher anhalten können.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="band" id="ventil">
+  <h2>Das Einwegventil lässt Luft hinein, aber nicht zurück</h2>
+  <div class="split">
+    <figure><canvas id="valve" role="img" aria-label="Schnitt durch den Reifen: links die Hauptkammer, rechts drei Kammern, dazwischen je ein Einwegventil"></canvas></figure>
+    <div>
+      <div class="tests" role="group" aria-label="Zustand wählen">
+        <button class="btn" type="button" data-s="0">Aufpumpen</button><button class="btn" type="button" data-s="1">Fahren</button><button class="btn" type="button" data-s="2">Loch</button>
+      </div>
+      <p id="vText"></p>
+    </div>
   </div>
 </section>
 
@@ -64,13 +77,20 @@
     <div>
       <h2>Die Teile in der Zeichnung</h2>
       <dl class="parts">
-        <div><dt>1</dt><dd>Hohlraum im Innenring</dd></div>
-        <div><dt>2</dt><dd>Luftkammern in drei Lagen</dd></div>
-        <div><dt>3</dt><dd>Öffnungen im Innenring</dd></div>
+        <div><dt>1</dt><dd>Hauptkammer, verteilt die Luft</dd></div>
+        <div><dt>2</dt><dd>Sekundärkammern in drei Lagen</dd></div>
+        <div><dt>3</dt><dd>Öffnungen für die Einwegventile</dd></div>
         <div><dt>4</dt><dd>Massive Trennwand zwischen den Abschnitten</dd></div>
       </dl>
-      <p>Eingetragen beim Deutschen Patent- und Markenamt als Gebrauchsmuster Nr. 20 2024 002 233 am 24. Januar 2025.</p>
-      <p class="docs"><a href="bilder/zeichnung.pdf">Zeichnung öffnen (PDF)</a><a href="bilder/urkunde.pdf">Urkunde öffnen (PDF)</a></p>
+      <h3>So steht es im Register</h3>
+      <dl>
+        <div><dt>Gebrauchsmuster</dt><dd>DE 20 2024 002 233 U1</dd></div>
+        <div><dt>Status</dt><dd>In Kraft (Stand Dezember 2026)</dd></div>
+        <div><dt>Lizenz</dt><dd>Lizenzinteresse beim DPMA erklärt</dd></div>
+        <div><dt>Hauptanspruch</dt><dd>Hauptkammer, Sekundärkammern, horizontale und vertikale Wände, Einwegventil</dd></div>
+        <div><dt>Nachrüstung</dt><dd>Auch für bestehende Reifen vorgesehen (Anspruch 6)</dd></div>
+      </dl>
+      <p class="docs"><a href="https://register.dpma.de/DPMAregister/pat/register?AKZ=2020240022331">Eintrag im DPMAregister</a><a href="https://patents.google.com/patent/DE202024002233U1/de">Vollständiger Text der Schrift</a><a href="bilder/zeichnung.pdf">Zeichnung öffnen (PDF)</a><a href="bilder/urkunde.pdf">Urkunde öffnen (PDF)</a></p>
     </div>
   </div>
 </section>
@@ -82,6 +102,6 @@
   <a class="mail" href="mailto:ahmedsenhadji7@gmail.com?subject=Zw%C3%B6lfkammerreifen">ahmedsenhadji7@gmail.com</a>
   <div class="foot"><span>© 2024–2026 Ahmed Senhadji</span><a href="index.html">Zur Startseite</a><a href="#test">Nach oben</a></div>
 </footer>
-<script src="erfindung.js?v=1"></script>
+<script src="erfindung.js?v=2"></script>
 </body>
 </html>

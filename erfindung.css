@@ -42,3 +42,11 @@ li p{font-size:19px}
   li:last-child{min-height:34vh}
 }
 @media print{li{opacity:1}}
+#ventil{background:var(--blue);color:#fff}
+#ventil .split{margin-top:32px}
+#valve{display:block;width:100%;aspect-ratio:660/420}
+#ventil .btn[aria-pressed=false]{background:none;color:#fff!important}
+#vText{font-size:21px;line-height:1.45;margin:22px 0 0;min-height:7.3em}
+#zeichnung dl:not(.parts) div{border-color:#3a3e4a}
+#zeichnung .split{align-items:start}
+@media(max-width:760px){#vText{min-height:8.8em;font-size:19px}}
